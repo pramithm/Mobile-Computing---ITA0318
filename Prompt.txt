@@ -1,0 +1,28 @@
+You are an expert in OMNeT++ (version 6.x) and discrete-event network simulation.
+
+TASK
+Write a complete, working OMNeT++ simulation for this experiment:
+[EXPERIMENT AIM, e.g. "Simulate a point-to-point link between two nodes sending packets with a given delay and data rate" / "Stop-and-wait protocol" / "Token ring" / "CSMA/CD" / "Queue with M/M/1 traffic"]
+
+OUTPUT FORMAT
+Give exactly THREE files, each in its own code block with the filename as heading:
+1. [ProjectName].ned    - network topology, module definitions, parameters, gates, channels
+2. [ProjectName].cc     - C++ module implementation (extends cSimpleModule, uses initialize(), handleMessage(), finish())
+3. omnetpp.ini          - [General] config, network name, sim-time-limit, parameter values, result recording
+
+STRICT REQUIREMENTS
+- Do NOT use a .msg file. Use cMessage / cPacket with setKind(), parameters (addPar) or par() to carry data.
+- Code must compile and run without any modification. No pseudo-code, no "..." and no placeholders.
+- Include all needed #include lines, Define_Module(...) macros, and the correct package declaration so the NED and C++ names match exactly.
+- Use EV << (or EV_INFO) to log what is happening (message sent, received, dropped, timeout, etc.).
+- Record statistics (scalars/vectors/histograms, e.g. packets sent, received, delay) using cOutVector / recordScalar or signals + @statistic.
+- Make key values parameters (delay, datarate, packet length, number of nodes, probability, timeout) and set them in omnetpp.ini, not hard-coded.
+- Add short comments explaining each part of the code.
+- Use consistent names across all three files.
+
+AFTER THE CODE, ALSO GIVE
+- Folder/file structure for the OMNeT++ IDE project
+- Steps to build and run (IDE and command line: opp_makemake -f --deep; make; ./[ProjectName] -u Qtenv)
+- Expected output / what I should see in the log and the Qtenv animation
+- A 3-4 line explanation of how the experiment works (for my lab record)
+- Suggested observation/result table and 3 viva questions with answers
